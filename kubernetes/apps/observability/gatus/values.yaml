@@ -130,15 +130,6 @@ configMaps:
               - "[STATUS] == 200"
               - "[RESPONSE_TIME] < 5000"
 
-          - name: Nextcloud (via CloudFlare)
-            group: CloudFlare
-            url: "https://nextcloud.jgrecu.dev/status.php"
-            interval: 3m
-            conditions:
-              - "[STATUS] == 200"
-              - "[BODY].installed == true"
-              - "[RESPONSE_TIME] < 5000"
-
           - name: Linkding (via CloudFlare)
             group: CloudFlare
             url: "https://linkding.jgrecu.dev/health"
@@ -223,17 +214,14 @@ configMaps:
               - "[STATUS] == 200"
               - "[BODY].res == pong"
 
-          - name: Nextcloud
+          - name: Memos
             group: Internal Services
-            url: "http://nextcloud.cloud.svc.cluster.local:80/status.php"
+            url: "http://memos.cloud.svc.cluster.local:5230/healthz"
             interval: 5m
             conditions:
               - "[STATUS] == 200"
-              - "[BODY].installed == true"
 
           - name: Linkding
-            group: Internal Services
-            url: "http://linkding.cloud.svc.cluster.local:9090/health"
             interval: 5m
             conditions:
               - "[STATUS] == 200"
@@ -261,6 +249,13 @@ configMaps:
               - "[BODY].status == 200"
 
           # Downloads - Media Management
+          - name: Lingarr
+            group: Downloads
+            url: "http://lingarr.downloads.svc.cluster.local:9876/healthz"
+            interval: 5m
+            conditions:
+              - "[STATUS] == 200"
+
           - name: Sonarr
             group: Downloads
             url: "http://sonarr.downloads.svc.cluster.local:8989/ping"
@@ -315,6 +310,13 @@ configMaps:
           - name: Seerr
             group: Entertainment
             url: "http://seerr.entertainment.svc.cluster.local:5055/api/v1/status"
+            interval: 5m
+            conditions:
+              - "[STATUS] == 200"
+
+          - name: WatchState
+            group: Entertainment
+            url: "http://watchstate.entertainment.svc.cluster.local:8080"
             interval: 5m
             conditions:
               - "[STATUS] == 200"
