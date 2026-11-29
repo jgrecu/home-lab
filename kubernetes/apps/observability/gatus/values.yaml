@@ -222,6 +222,8 @@ configMaps:
               - "[STATUS] == 200"
 
           - name: Linkding
+            group: Internal Services
+            url: "http://linkding.cloud.svc.cluster.local:9090/health"
             interval: 5m
             conditions:
               - "[STATUS] == 200"
