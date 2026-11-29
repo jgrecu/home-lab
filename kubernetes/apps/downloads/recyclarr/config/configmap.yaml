@@ -1,0 +1,15 @@
+---
+# Recyclarr v9+ server configuration.
+# The sync schedule and log format live here — no secrets, so a ConfigMap is correct.
+# recyclarr.yml (with Radarr/Sonarr API keys) stays in Vault via ExternalSecret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: recyclarr-settings
+data:
+  settings.yml: |
+    server:
+      schedule:
+        cron: 0 */6 * * *
+      logging:
+        format: text

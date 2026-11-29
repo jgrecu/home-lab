@@ -2,24 +2,23 @@
 # Helm values for app-template (recyclarr).
 controllers:
   recyclarr:
-        # Recyclarr is a sync tool — no persistent service, just a CronJob
-        # that pushes quality profiles and custom formats to Radarr and Sonarr.
-    type: cronjob
-    cronjob:
-          # Run every 6 hours. Recyclarr is idempotent — safe to run often.
-      schedule: "0 */6 * * *"
-      concurrencyPolicy: Forbid
-      failedJobsHistory: 3
-      successfulJobsHistory: 1
+    # v9+: Recyclarr is now a persistent server with built-in scheduling.
+    # The sync schedule moved from the Kubernetes CronJob to settings.yml.
+    # The server exposes an HTTP API on port 7982 and requires an API key.
+    type: deployment
     containers:
       app:
         image:
           repository: ghcr.io/recyclarr/recyclarr
-              # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr
-          tag: 8.8.1
-        args: ["sync"]
+          # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr
+          tag: 9.0.0
         env:
           TZ: "Europe/Madrid"
+          RECYCLARR_API_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: recyclarr-secret
+                key: recyclarr-api-key
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: {drop: ["ALL"]}
@@ -36,11 +35,17 @@ controllers:
         fsGroup: 1000
       annotations:
         secret.reloader.stakater.com/reload: recyclarr-secret
+        configmap.reloader.stakater.com/reload: recyclarr-settings
+
+service:
+  app:
+    ports:
+      http:
+        port: 7982
 
 persistence:
-      # Recyclarr stores its config and cache here. The recyclarr.yml is
-      # provided via a SOPS secret (see secret.sops.yaml) and mounted as a
-      # file at /config/recyclarr.yml. API keys come from Radarr/Sonarr.
+      # Recyclarr stores its config, state, and cache here.
+      # recyclarr.yml is mounted from Vault (ExternalSecret); settings.yml from a ConfigMap.
       #
       # TWO-STEP BOOTSTRAP — recyclarr.yml needs API keys that only exist
       # after Radarr and Sonarr are running:
@@ -49,7 +54,7 @@ persistence:
       #   3. Open Sonarr UI → Settings → General → copy API key
       #   4. Fill in recyclarr_radarr_api_key and recyclarr_sonarr_api_key
       #      in cluster.yaml, re-render, commit
-      #   5. Argo CD syncs and the next CronJob run will sync successfully
+      #   5. Argo CD syncs; the server picks up the new config automatically
   config:
     type: persistentVolumeClaim
     storageClass: longhorn
@@ -58,12 +63,22 @@ persistence:
     globalMounts:
       - path: /config
 
-      # recyclarr.yml is kept as a SOPS secret because it contains API keys.
-      # It is mounted read-only; Recyclarr reads it on every run.
+      # recyclarr.yml contains Radarr/Sonarr API keys — kept in Vault via ExternalSecret.
+      # Mounted read-only from recyclarr-secret.
   recyclarr-config:
     type: secret
     name: recyclarr-secret
     globalMounts:
       - path: /config/recyclarr.yml
         subPath: recyclarr.yml
+        readOnly: true
+
+      # settings.yml contains the sync schedule and log format — no secrets, lives in git.
+      # Mounted read-only from the recyclarr-settings ConfigMap.
+  recyclarr-settings:
+    type: configMap
+    name: recyclarr-settings
+    globalMounts:
+      - path: /config/settings.yml
+        subPath: settings.yml
         readOnly: true
