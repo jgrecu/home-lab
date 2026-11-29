@@ -16,6 +16,8 @@ controllers:
           # LinuxServer: drop to this UID/GID after s6-overlay init
           PUID: "1000"
           PGID: "1000"
+          # Disable UI auth — internal only, API key still protects programmatic access
+          PROWLARR__Auth__Method: External
           # Flaresolverr URL for Cloudflare-protected indexers
           # Configure in Prowlarr: Settings -> Indexers -> Add Indexer Proxy
           FLARESOLVERR_URL: "http://flaresolverr.downloads.svc.cluster.local:8191"
