@@ -10,7 +10,7 @@ initContainers:
   # wg-portal uses wgctrl (kernel netlink) and does NOT manage firewall rules,
   # so NAT masquerade must be set up independently before the VPN interface comes up.
   - name: nftables-setup
-    image: alpine:3.24
+    image: alpine:3.25
     command:
       - /bin/sh
       - -c
@@ -33,7 +33,7 @@ initContainers:
       # The key is mounted as a file from the secret to keep shell variable
       # references out of the manifest.
   - name: wg-key-loader
-    image: alpine:3.24
+    image: alpine:3.25
     command:
       - /bin/sh
       - -c
