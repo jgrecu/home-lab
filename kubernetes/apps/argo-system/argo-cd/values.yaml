@@ -171,7 +171,7 @@ repoServer:
   initContainers:
     # Official release binaries only, pinned and checksum-verified.
     - name: download-tools
-      image: docker.io/library/alpine:3.24.4
+      image: docker.io/library/alpine:3.25.0
       command: [sh, -euc]
       env:
         - name: SOPS_VERSION
