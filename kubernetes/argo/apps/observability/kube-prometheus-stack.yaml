@@ -14,7 +14,7 @@ spec:
       ref: repo
     - repoURL: ghcr.io/prometheus-community/charts
       chart: kube-prometheus-stack
-      targetRevision: 94.2.2
+      targetRevision: 94.5.0
       helm:
         releaseName: kube-prometheus-stack
         valueFiles:
