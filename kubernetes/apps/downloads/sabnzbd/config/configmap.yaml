@@ -29,3 +29,15 @@ data:
 
     sed -i "s|^download_dir =.*|download_dir = /downloads/incomplete|" "$INI"
     sed -i "s|^complete_dir =.*|complete_dir = /downloads/complete|" "$INI"
+  30-cleanup.sh: |
+    #!/bin/sh
+    # Clean up after SABnzbd: drop junk files after post-processing and expire
+    # finished jobs from history after 7 days.
+    # Runs on every container start via /custom-cont-init.d (linuxserver s6 hook).
+    INI="/config/sabnzbd.ini"
+
+    [ -f "$INI" ] || exit 0
+
+    sed -i "s|^cleanup_list =.*|cleanup_list = nfo, sfv, srr, txt, url|" "$INI"
+    sed -i "s|^history_retention_option =.*|history_retention_option = days-delete|" "$INI"
+    sed -i "s|^history_retention_number =.*|history_retention_number = 7|" "$INI"

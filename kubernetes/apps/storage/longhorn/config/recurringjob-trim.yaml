@@ -1,0 +1,19 @@
+---
+# Weekly filesystem trim for every volume (the "default" group applies to all
+# volumes that have no recurring job of their own). Longhorn never reclaims
+# blocks freed inside a volume unless it is trimmed; without this, churny
+# volumes (downloads, Prometheus) grow far beyond their real content and push
+# nodes into DiskPressure. Detached volumes are skipped automatically.
+# Wednesday 03:00 — outside the Sunday 02:00–06:00 UTC Tuppr upgrade window.
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: filesystem-trim
+  namespace: storage
+spec:
+  task: filesystem-trim
+  cron: "0 3 * * 3"
+  groups:
+    - default
+  retain: 0
+  concurrency: 2
