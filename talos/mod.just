@@ -24,15 +24,15 @@ apply-node NODE MODE="auto":
 # PDBs (ALLOWED DISRUPTIONS: 0) that otherwise block the drain.
 
 # Upgrade Talos on all nodes to the version in talos/topf.yaml
-upgrade:
+upgrade: _talosconfig
     cd "{{TALOS_DIR}}" && TOPF_REBOOT_MODE=powercycle TOPF_DELETE_IF_EVICTION_FAILS=true topf upgrade
 
 # Upgrade Talos on a single node (usage: just talos upgrade-node m900-ctrl)
-upgrade-node NODE:
+upgrade-node NODE: _talosconfig
     cd "{{TALOS_DIR}}" && TOPF_REBOOT_MODE=powercycle TOPF_DELETE_IF_EVICTION_FAILS=true topf upgrade --nodes-filter "^{{NODE}}$"
 
 # List all nodes and their current state (version, stage, schematic)
-nodes:
+nodes: _talosconfig
     cd "{{TALOS_DIR}}" && topf nodes
 
 # Regenerate kubeconfig from the live cluster
@@ -41,7 +41,19 @@ kubeconfig:
 
 # Regenerate talosconfig from the secrets bundle
 talosconfig:
-    cd "{{TALOS_DIR}}" && topf talosconfig > talosconfig
+    cd "{{TALOS_DIR}}" && topf talosconfig > talosconfig.tmp && mv talosconfig.tmp talosconfig
+
+# Run talosctl against this cluster (usage: just talos ctl -n 192.168.1.160 version)
+ctl *ARGS: _talosconfig
+    cd "{{TALOS_DIR}}" && TALOSCONFIG="{{TALOS_DIR}}/talosconfig" talosctl {{ARGS}}
+
+# talosctl silently creates an empty talosconfig, or falls back to ~/.talos/config
+# (another cluster, hence "certificate signed by unknown authority"). Recreate the
+# file when it is missing or has no contexts. The write is atomic so a failed
+# topf run can never leave an empty file behind.
+[private]
+_talosconfig:
+    @cd "{{TALOS_DIR}}" && if ! grep -q "ca:" talosconfig 2>/dev/null; then echo "talosconfig missing or empty, regenerating"; topf talosconfig > talosconfig.tmp && mv talosconfig.tmp talosconfig; fi
 
 # Reset all nodes back to maintenance mode (destroys cluster state)
 [confirm("This will destroy your cluster and reset nodes to maintenance mode... continue?")]
