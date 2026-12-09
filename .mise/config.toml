@@ -35,12 +35,12 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "aqua:helmfile/helmfile" = "1.8.7"
 "aqua:kubernetes-sigs/kustomize" = "5.8.1"
 "aqua:viaduct-ai/kustomize-sops" = "4.5.1"
-"aqua:kubernetes/kubernetes/kubectl" = "1.37.3"
+"aqua:kubernetes/kubernetes/kubectl" = "1.37.4"
 "aqua:yannh/kubeconform" = "0.8.0"
 
 # Talos tools — topf replaces talhelper (archived Aug 2026)
 "github:postfinance/topf" = "v0.6.2"
-"aqua:siderolabs/talos" = "1.14.7"
+"aqua:siderolabs/talos" = "1.14.8"
 
 # Infrastructure tools
 "aqua:cloudflare/cloudflared" = "2026.12.0"
