@@ -1,26 +1,32 @@
 cluster:
-  allowSchedulingOnControlPlanes: true
-  network:
-    podSubnets:
-      - "10.42.0.0/16"
-    serviceSubnets:
-      - "10.43.0.0/16"
-    cni:
-      name: none
-  coreDNS:
-    disabled: true
   etcd:
     extraArgs:
       listen-metrics-urls: http://0.0.0.0:2381
     advertisedSubnets:
       - 192.168.1.0/24
-  apiServer:
-    certSANs:
-      - "127.0.0.1"
-      - "192.168.1.55"
+---
+# Cilium is the CNI — Talos 1.14 generates a Flannel document by default.
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+# CoreDNS is deployed and managed outside of Talos.
+apiVersion: v1alpha1
+kind: KubeCoreDNSConfig
+enabled: false
+---
+# Replaces cluster.allowSchedulingOnControlPlanes: true
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
 ---
 apiVersion: v1alpha1
 kind: KubeAPIServerConfig
+certExtraSANs:
+  - "127.0.0.1"
+  - "192.168.1.55"
 extraArgs:
   enable-aggregator-routing: "true"
 ---

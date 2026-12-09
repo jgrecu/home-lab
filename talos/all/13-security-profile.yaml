@@ -1,0 +1,8 @@
+---
+# Talos 1.14 generates workloadIsolation: true for freshly rendered configs.
+# Keep the behaviour the nodes have today (kubelet/containerd not isolated),
+# since Longhorn relies on an rshared bind mount of /var/lib/longhorn.
+# Revisit deliberately, not as a side effect of a config regeneration.
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: false

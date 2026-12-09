@@ -1,5 +1,6 @@
 {{- if .Node.Data.mediaNode }}
-machine:
-  nodeLabels:
-    media-node: "true"
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  media-node: "true"
 {{- end }}
