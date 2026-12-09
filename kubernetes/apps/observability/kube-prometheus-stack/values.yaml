@@ -19,8 +19,14 @@ alertmanager:
             requests:
               storage: 1Gi
 
+# Endpoints is deprecated since Kubernetes 1.33 — use EndpointSlice everywhere.
+prometheusOperator:
+  kubeletEndpointsEnabled: false
+  kubeletEndpointSliceEnabled: true
+
 prometheus:
   prometheusSpec:
+    serviceDiscoveryRole: EndpointSlice
         # Keep 14 days of metrics on disk — adjust if your SSDs fill up
     retention: 14d
     retentionSize: 15GB
