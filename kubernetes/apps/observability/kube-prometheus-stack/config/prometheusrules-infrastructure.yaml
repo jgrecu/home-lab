@@ -23,15 +23,39 @@ spec:
             summary: "Longhorn volume {{ $labels.volume }} is {{ $value | humanizePercentage }} full"
             description: "Volume {{ $labels.volume }} has exceeded 85% capacity"
 
+        # Longhorn refuses to schedule replicas once a disk has less than 25%
+        # free (storage-minimal-available-percentage), i.e. above 75% used.
+        # Warn well before that. Talos has no fstrim, so freed blocks inside
+        # volumes are not reclaimed by trim — watch the disks instead.
         - alert: LonghornNodeStorageLow
           expr: |
-            (longhorn_node_storage_usage_bytes / longhorn_node_storage_capacity_bytes) > 0.90
+            (longhorn_node_storage_usage_bytes / longhorn_node_storage_capacity_bytes) > 0.70
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Longhorn node {{ $labels.node }} storage is {{ $value | humanizePercentage }} full"
+            description: "Node {{ $labels.node }} is above 70% used. Longhorn stops scheduling replicas at 75% used (25% free), which blocks replica rebuilds."
+
+        - alert: LonghornNodeStorageCritical
+          expr: |
+            (longhorn_node_storage_usage_bytes / longhorn_node_storage_capacity_bytes) > 0.75
           for: 5m
           labels:
             severity: critical
           annotations:
             summary: "Longhorn node {{ $labels.node }} storage is {{ $value | humanizePercentage }} full"
-            description: "Node {{ $labels.node }} storage has exceeded 90% capacity"
+            description: "Node {{ $labels.node }} is above 75% used: Longhorn will not schedule new or rebuilt replicas on it (DiskPressure)."
+
+        - alert: LonghornVolumeDegraded
+          expr: |
+            longhorn_volume_robustness{state="degraded"} == 1
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: "Longhorn volume {{ $labels.volume }} ({{ $labels.pvc_namespace }}/{{ $labels.pvc }}) is degraded"
+            description: "Volume has been degraded for over an hour — a replica is missing and is not rebuilding. Check disk space on the nodes."
 
     - name: certificates
       interval: 1m

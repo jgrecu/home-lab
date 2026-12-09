@@ -6,4 +6,3 @@ resources:
   - ./storageclass.yaml
   - ./volumesnapshotclass.yaml
   - ./networkpolicy-prometheus.yaml
-  - ./recurringjob-trim.yaml

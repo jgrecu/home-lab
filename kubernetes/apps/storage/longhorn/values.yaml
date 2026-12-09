@@ -13,10 +13,6 @@ defaultSettings:
   nodeDrainPolicy: allow-if-replica-is-stopped
       # Orphaned data cleanup
   orphanAutoDeletion: true
-      # Let filesystem trim also purge snapshots marked as removed. Without this,
-      # stale system snapshots keep their blocks on disk and trim reclaims little
-      # (seen on media-downloads: 84 GB held by a removed snapshot).
-  removeSnapshotsDuringFilesystemTrim: true
       # Reserve 20% of each disk for OS + Longhorn operations.
       # Reduced from 30% — frees ~51 GiB schedulable space per node.
       # Physical safety is maintained by storage-minimal-available-percentage (25%).
