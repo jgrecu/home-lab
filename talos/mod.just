@@ -19,13 +19,17 @@ apply MODE="auto":
 apply-node NODE MODE="auto":
     cd "{{TALOS_DIR}}" && topf apply --nodes-filter "^{{NODE}}$" --mode "{{MODE}}"
 
+# Both upgrade recipes mirror the Tuppr policy: powercycle gives Longhorn a clean
+# shutdown (no Multi-Attach), and the delete fallback bypasses the instance-manager
+# PDBs (ALLOWED DISRUPTIONS: 0) that otherwise block the drain.
+
 # Upgrade Talos on all nodes to the version in talos/topf.yaml
 upgrade:
-    cd "{{TALOS_DIR}}" && topf upgrade
+    cd "{{TALOS_DIR}}" && TOPF_REBOOT_MODE=powercycle TOPF_DELETE_IF_EVICTION_FAILS=true topf upgrade
 
 # Upgrade Talos on a single node (usage: just talos upgrade-node m900-ctrl)
 upgrade-node NODE:
-    cd "{{TALOS_DIR}}" && topf upgrade --nodes-filter "^{{NODE}}$"
+    cd "{{TALOS_DIR}}" && TOPF_REBOOT_MODE=powercycle TOPF_DELETE_IF_EVICTION_FAILS=true topf upgrade --nodes-filter "^{{NODE}}$"
 
 # List all nodes and their current state (version, stage, schematic)
 nodes:
