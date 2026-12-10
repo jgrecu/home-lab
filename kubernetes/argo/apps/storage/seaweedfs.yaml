@@ -16,7 +16,7 @@ spec:
       ref: repo
     - repoURL: https://seaweedfs.github.io/seaweedfs/helm
       chart: seaweedfs
-      targetRevision: 4.56.0
+      targetRevision: 4.57.0
       helm:
         releaseName: seaweedfs
         valueFiles:
