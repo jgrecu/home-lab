@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: woodpecker-agent
   namespace: argo-system
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "4"
 spec:
