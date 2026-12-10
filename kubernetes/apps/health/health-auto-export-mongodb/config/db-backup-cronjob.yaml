@@ -35,7 +35,7 @@ spec:
           containers:
             - name: dump
               # renovate: datasource=docker depName=docker.io/mongo
-              image: mongo:9.0.8
+              image: mongo:9.0.9
               securityContext:
                 allowPrivilegeEscalation: false
                 capabilities:
