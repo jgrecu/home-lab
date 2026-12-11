@@ -19,6 +19,9 @@ spec:
       targetRevision: 0.13.4
       helm:
         releaseName: immich
+        # Workaround: Helm 4.3.3 (Argo CD 3.6.6) denies the remote $ref in the chart's
+        # values.schema.json. Remove once immich-app/immich-charts#428 is fixed.
+        skipSchemaValidation: true
         valueFiles:
           - $repo/kubernetes/apps/entertainment/immich/values.yaml
     - repoURL: "https://github.com/jgrecu/home-lab.git"
