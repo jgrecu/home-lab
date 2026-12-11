@@ -9,7 +9,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 
 [tools]
 # Python tooling — uv manages makejinja and pytest via pyproject.toml
-"uv" = "0.13.13"
+"uv" = "0.13.14"
 
 # Task runner
 "just" = "1.59.0"
@@ -32,7 +32,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "aqua:cilium/cilium-cli" = "0.20.3"
 "aqua:argoproj/argo-cd" = "3.6.6"
 "aqua:helm/helm" = "4.3.3"
-"aqua:helmfile/helmfile" = "1.8.7"
+"aqua:helmfile/helmfile" = "1.9.0"
 "aqua:kubernetes-sigs/kustomize" = "5.8.1"
 "aqua:viaduct-ai/kustomize-sops" = "4.5.1"
 "aqua:kubernetes/kubernetes/kubectl" = "1.37.4"
@@ -48,7 +48,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "aqua:getsops/sops" = "3.13.3"
 
 # CLI utilities
-"aqua:cli/cli" = "2.106.1"
+"aqua:cli/cli" = "2.107.0"
 "aqua:jqlang/jq" = "1.8.1"
 "aqua:mikefarah/yq" = "4.54.3"
 
