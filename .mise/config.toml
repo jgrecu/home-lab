@@ -50,7 +50,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 # CLI utilities
 "aqua:cli/cli" = "2.107.0"
 "aqua:jqlang/jq" = "1.8.1"
-"aqua:mikefarah/yq" = "4.54.3"
+"aqua:mikefarah/yq" = "4.55.1"
 
 # Testing
 "aqua:bats-core/bats-core" = "1.14.0"
