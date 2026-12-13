@@ -11,7 +11,7 @@ controllers:
         image:
           repository: ghcr.io/recyclarr/recyclarr
           # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr
-          tag: 9.0.0
+          tag: 9.1.0
         env:
           TZ: "Europe/Madrid"
           RECYCLARR_API_KEY:
