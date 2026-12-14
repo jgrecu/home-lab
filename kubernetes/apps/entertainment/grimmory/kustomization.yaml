@@ -26,3 +26,24 @@ patches:
         path: /spec/strategy
         value:
           type: Recreate
+  # BookOrbit is the primary writer of the shared /books NAS export; keep
+  # Grimmory read-only (chart has no readOnly option for booksVolume).
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: grimmory
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: grimmory
+      spec:
+        template:
+          spec:
+            containers:
+              - name: grimmory
+                volumeMounts:
+                  - name: books
+                    mountPath: /books
+                    readOnly: true

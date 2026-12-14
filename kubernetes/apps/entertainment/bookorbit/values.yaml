@@ -58,15 +58,13 @@ persistence:
     accessMode: ReadWriteOnce
     globalMounts:
       - path: /data
-  # Shared NAS library (also mounted by Grimmory). Read-only so the two
-  # apps cannot write to each other's files — enable "Read-only library"
-  # in BookOrbit's library settings.
+  # Shared NAS library, also mounted (read-only) by Grimmory. BookOrbit is the
+  # primary app and the only writer (uploads, request imports, metadata write-back).
   books:
     type: persistentVolumeClaim
     existingClaim: grimmory-books
     globalMounts:
       - path: /books
-        readOnly: true
   # Upstream compose mounts a tmpfs at /tmp
   tmp:
     type: emptyDir
