@@ -1,0 +1,52 @@
+---
+# BookOrbit needs PostgreSQL 16+ with the vector (pgvector), uuid-ossp,
+# pg_trgm and unaccent extensions. We reuse the cloudnative-vectorchord image
+# already used by Immich, which bundles pgvector.
+#
+# The WAL archiving credentials come from the `cnpg-backup-secret` ExternalSecret
+# defined in ../../immich/config/externalsecret-cnpg.yaml (same namespace).
+# CNPG creates the `bookorbit-postgres-app` secret (uri, username, password...).
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: bookorbit-postgres
+spec:
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16-1.1.1
+  instances: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 1Gi
+  storage:
+    storageClass: longhorn-single
+    size: 10Gi
+  bootstrap:
+    initdb:
+      database: bookorbit
+      owner: bookorbit
+      postInitApplicationSQL:
+        - CREATE EXTENSION IF NOT EXISTS vector;
+        - CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+        - CREATE EXTENSION IF NOT EXISTS pg_trgm;
+        - CREATE EXTENSION IF NOT EXISTS unaccent;
+  backup:
+    barmanObjectStore:
+      serverName: bookorbit-postgres
+      destinationPath: "s3://cnpg-backups/bookorbit-postgres/"
+      endpointURL: "http://seaweedfs-filer.storage.svc.cluster.local:8333"
+      s3Credentials:
+        accessKeyId:
+          name: cnpg-backup-secret
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: cnpg-backup-secret
+          key: ACCESS_SECRET_KEY
+        region:
+          name: cnpg-backup-secret
+          key: AWS_REGION
+      wal:
+        compression: gzip
+        maxParallel: 2
+    retentionPolicy: "180d"

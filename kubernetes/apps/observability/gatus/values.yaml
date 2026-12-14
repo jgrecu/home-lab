@@ -154,6 +154,14 @@ configMaps:
               - "[STATUS] == 200"
               - "[RESPONSE_TIME] < 5000"
 
+          - name: BookOrbit (via CloudFlare)
+            group: CloudFlare
+            url: "https://bookorbit.jgrecu.dev"
+            interval: 3m
+            conditions:
+              - "[STATUS] == 200"
+              - "[RESPONSE_TIME] < 5000"
+
           - name: Docker Hub
             group: CloudFlare
             url: "https://registry-1.docker.io/v2/"
@@ -249,6 +257,13 @@ configMaps:
             conditions:
               - "[STATUS] == 200"
               - "[BODY].status == 200"
+
+          - name: BookOrbit
+            group: Internal Services
+            url: "http://bookorbit.entertainment.svc.cluster.local:3000"
+            interval: 5m
+            conditions:
+              - "[STATUS] == 200"
 
           # Downloads - Media Management
           - name: Lingarr

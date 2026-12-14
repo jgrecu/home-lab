@@ -1,0 +1,98 @@
+---
+# Helm values for app-template (bookorbit).
+controllers:
+  bookorbit:
+    # Data PVC is RWO — terminate the old pod before starting the new one
+    # to avoid multi-attach failures when the scheduler picks another node.
+    strategy: Recreate
+    annotations:
+      secret.reloader.stakater.com/reload: bookorbit-secret
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bookorbit/bookorbit
+          # renovate: datasource=docker depName=ghcr.io/bookorbit/bookorbit
+          tag: 3.12.0
+        env:
+          TZ: "Europe/Madrid"
+          PORT: "3000"
+          APP_URL: https://bookorbit.jgrecu.dev
+          # Same owner as the shared NAS /books export (see grimmory USER_ID/GROUP_ID)
+          PUID: "1000"
+          PGID: "1000"
+          # CNPG-generated connection string for the bookorbit-postgres cluster
+          DATABASE_URL:
+            valueFrom:
+              secretKeyRef:
+                name: bookorbit-postgres-app
+                key: uri
+        # JWT_SECRET, SETUP_BOOTSTRAP_TOKEN (from Vault secret-kv2/bookorbit)
+        envFrom:
+          - secretRef:
+              name: bookorbit-secret
+        # No documented HTTP health endpoint — TCP probes only.
+        probes:
+          liveness: &probes
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: &port 3000
+              initialDelaySeconds: 30
+              periodSeconds: 30
+              timeoutSeconds: 5
+              failureThreshold: 5
+          readiness: *probes
+        resources:
+          requests:
+            cpu: 50m
+            memory: 512Mi
+          limits:
+            memory: 1Gi
+persistence:
+  # App data: covers, Library Dock, caches
+  data:
+    type: persistentVolumeClaim
+    storageClass: longhorn
+    size: 5Gi
+    accessMode: ReadWriteOnce
+    globalMounts:
+      - path: /data
+  # Shared NAS library (also mounted by Grimmory). Read-only so the two
+  # apps cannot write to each other's files — enable "Read-only library"
+  # in BookOrbit's library settings.
+  books:
+    type: persistentVolumeClaim
+    existingClaim: grimmory-books
+    globalMounts:
+      - path: /books
+        readOnly: true
+  # Upstream compose mounts a tmpfs at /tmp
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp
+service:
+  app:
+    ports:
+      http:
+        port: *port
+route:
+  app:
+    annotations:
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: "BookOrbit"
+      gethomepage.dev/group: "Entertainment"
+      gethomepage.dev/description: "Library and reading platform"
+      gethomepage.dev/icon: "mdi-book-open-page-variant"
+      gethomepage.dev/href: https://bookorbit.jgrecu.dev
+    parentRefs:
+      - name: envoy-external
+        namespace: network
+        sectionName: https
+    rules:
+      - backendRefs:
+          - identifier: app
+            port: *port
+    hostnames:
+      - bookorbit.jgrecu.dev

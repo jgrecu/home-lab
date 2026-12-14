@@ -71,6 +71,7 @@ All app secrets — written once with `vault kv put`, never in git:
 | `secret-kv2/sonarr` | `sonarr-secret` | sonarr |
 | `secret-kv2/recyclarr` | `recyclarr-secret` | recyclarr |
 | `secret-kv2/grimmory` | `grimmory-mariadb-secret` | grimmory |
+| `secret-kv2/bookorbit` | `bookorbit-secret` | bookorbit |
 | `secret-kv2/pihole` | `pihole-secret` | pihole |
 | `secret-kv2/wg-portal` | `wg-portal-secret` | wg-portal |
 | `secret-kv2/grafana` | `grafana-secret` | grafana |

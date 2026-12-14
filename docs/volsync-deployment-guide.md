@@ -270,6 +270,7 @@ spec:
 |-------------|-----|----------|-----------|
 | Immich DB | `immich-db` | Daily 2:30 AM | 7d/4w/3m |
 | Grimmory | `grimmory-data` | Daily 3:00 AM | 7d/4w/3m |
+| BookOrbit | `bookorbit` | Daily 7:00 AM | 7d/8w/6m |
 | Homepage | `homepage` | Daily 3:15 AM | 7d/4w/3m |
 | Grafana | `grafana` | Daily 3:30 AM | 7d/4w/3m |
 
