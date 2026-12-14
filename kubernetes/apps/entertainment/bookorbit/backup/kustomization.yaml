@@ -1,0 +1,50 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  - ../../../../components/volsync
+patches:
+  - target:
+      kind: ReplicationSource
+      name: volsync-local
+    patch: |
+      - op: replace
+        path: /metadata/name
+        value: bookorbit-data-backup
+      - op: replace
+        path: /metadata/namespace
+        value: entertainment
+      - op: replace
+        path: /spec/sourcePVC
+        value: bookorbit
+      - op: replace
+        path: /spec/restic/capacity
+        value: 5Gi
+      - op: replace
+        path: /spec/trigger/schedule
+        value: "0 7 * * *"
+      - op: replace
+        path: /spec/restic/repository
+        value: bookorbit-data-restic-secret
+  - target:
+      kind: ReplicationSource
+      name: volsync-r2
+    patch: |
+      - op: replace
+        path: /metadata/name
+        value: bookorbit-data-backup-r2
+      - op: replace
+        path: /metadata/namespace
+        value: entertainment
+      - op: replace
+        path: /spec/sourcePVC
+        value: bookorbit
+      - op: replace
+        path: /spec/restic/capacity
+        value: 5Gi
+      - op: replace
+        path: /spec/restic/repository
+        value: bookorbit-data-r2-restic-secret
+resources:
+  - ./externalsecret.yaml
+  - ./externalsecret-r2.yaml
