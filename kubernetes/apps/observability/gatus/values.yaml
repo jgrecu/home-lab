@@ -146,14 +146,6 @@ configMaps:
               - "[STATUS] == 200"
               - "[RESPONSE_TIME] < 5000"
 
-          - name: Grimmory (via CloudFlare)
-            group: CloudFlare
-            url: "https://grimmory.jgrecu.dev/api/v1/healthcheck"
-            interval: 3m
-            conditions:
-              - "[STATUS] == 200"
-              - "[RESPONSE_TIME] < 5000"
-
           - name: BookOrbit (via CloudFlare)
             group: CloudFlare
             url: "https://bookorbit.jgrecu.dev"
