@@ -9,7 +9,7 @@ server:
         main:
           image:
                 # datasource=docker depName=ghcr.io/immich-app/immich-server
-            tag: v3.4.2
+            tag: v3.4.3
           env:
                 # Database — CNPG creates the immich-postgres-app secret automatically
             DB_HOSTNAME: immich-postgres-rw
@@ -52,7 +52,7 @@ machine-learning:
         main:
           image:
                 # datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.2
+            tag: v3.4.3
           probes:
             startup:
               enabled: true
