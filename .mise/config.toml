@@ -9,7 +9,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 
 [tools]
 # Python tooling — uv manages makejinja and pytest via pyproject.toml
-"uv" = "0.13.16"
+"uv" = "0.13.17"
 
 # Task runner
 "just" = "1.59.0"
@@ -43,7 +43,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "aqua:siderolabs/talos" = "1.14.8"
 
 # Infrastructure tools
-"aqua:cloudflare/cloudflared" = "2026.12.0"
+"aqua:cloudflare/cloudflared" = "2026.12.1"
 "aqua:FiloSottile/age" = "1.4.0"
 "aqua:getsops/sops" = "3.13.3"
 
