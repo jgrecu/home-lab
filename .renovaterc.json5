@@ -54,18 +54,20 @@
       minimumReleaseAge: '3 days',
     },
     {
-      description: 'Wait 2 days before creating PRs for minor updates',
+      description: 'Wait 2 days before creating PRs for minor updates (releases without a publish timestamp are not held back)',
       matchUpdateTypes: [
         'minor',
       ],
       minimumReleaseAge: '2 days',
+      minimumReleaseAgeBehaviour: 'timestamp-optional',
     },
     {
-      description: 'Wait 1 day before creating PRs for patch updates',
+      description: 'Wait 1 day before creating PRs for patch updates (releases without a publish timestamp are not held back)',
       matchUpdateTypes: [
         'patch',
       ],
       minimumReleaseAge: '1 day',
+      minimumReleaseAgeBehaviour: 'timestamp-optional',
     },
     {
       description: 'Override Helmfile Dependency Name',
