@@ -2,6 +2,9 @@
 # BookOrbit needs PostgreSQL 16+ with the vector (pgvector), uuid-ossp,
 # pg_trgm and unaccent extensions. We reuse the cloudnative-vectorchord image
 # already used by Immich, which bundles pgvector.
+# PG18 + VectorChord 1.1.1 (VectorChord itself is unused here), pinned by digest: this exact
+# image passed the in-place pg_upgrade rehearsal (restore from backup -> upgrade -> extension,
+# HNSW index and vector-query checks).
 #
 # The WAL archiving credentials come from the `cnpg-backup-secret` ExternalSecret
 # defined in ../../immich/config/externalsecret-cnpg.yaml (same namespace).
@@ -11,7 +14,7 @@ kind: Cluster
 metadata:
   name: bookorbit-postgres
 spec:
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16-1.1.1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93
   instances: 2
   resources:
     requests:
@@ -38,5 +41,6 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: bookorbit-postgres-backup
-        # Unchanged from the in-tree config so the existing archive stays valid.
-        serverName: bookorbit-postgres
+        # New archive path per PostgreSQL major version: PITR does not cross the 16 -> 18 boundary.
+        # The PG16 archive stays under serverName "bookorbit-postgres" for recovery.
+        serverName: bookorbit-postgres-pg18
