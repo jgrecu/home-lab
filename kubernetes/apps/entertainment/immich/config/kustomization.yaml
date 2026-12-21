@@ -6,6 +6,7 @@ resources:
   - ./httproute.yaml
   - ./pvc.yaml
   - ./postgres.yaml
+  - ./objectstore.yaml
   - ./scheduledbackup.yaml
   - ./immich-exporter.yaml
   - ./externalsecret.yaml
