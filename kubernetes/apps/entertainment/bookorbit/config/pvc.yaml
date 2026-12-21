@@ -1,0 +1,34 @@
+---
+# Static PV pointing to the existing /books export on the NAS.
+# Same export as the former grimmory-books volume, now owned by BookOrbit.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: bookorbit-books
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  mountOptions:
+    - nfsvers=4.1
+    - hard
+    - noatime
+  nfs:
+    server: "192.168.1.37"
+    path: /books
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bookorbit-books
+  namespace: entertainment
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""  # Empty to use static PV
+  volumeName: bookorbit-books  # Bind to static PV above
+  resources:
+    requests:
+      storage: 1Ti

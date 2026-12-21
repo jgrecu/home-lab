@@ -17,7 +17,7 @@ controllers:
           TZ: "Europe/Madrid"
           PORT: "3000"
           APP_URL: https://bookorbit.jgrecu.dev
-          # Same owner as the shared NAS /books export (see grimmory USER_ID/GROUP_ID)
+          # Same owner as the NAS /books export
           PUID: "1000"
           PGID: "1000"
           # CNPG-generated connection string for the bookorbit-postgres cluster
@@ -58,11 +58,11 @@ persistence:
     accessMode: ReadWriteOnce
     globalMounts:
       - path: /data
-  # Shared NAS library, also mounted (read-only) by Grimmory. BookOrbit is the
-  # primary app and the only writer (uploads, request imports, metadata write-back).
+  # NAS library (static NFS PV, see config/pvc.yaml). BookOrbit is the only
+  # writer (uploads, request imports, metadata write-back).
   books:
     type: persistentVolumeClaim
-    existingClaim: grimmory-books
+    existingClaim: bookorbit-books
     globalMounts:
       - path: /books
   # Upstream compose mounts a tmpfs at /tmp
