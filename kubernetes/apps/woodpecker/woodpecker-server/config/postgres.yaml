@@ -8,6 +8,9 @@ kind: Cluster
 metadata:
   name: woodpecker-postgres
 spec:
+  # PostgreSQL 18 image, pinned by digest and kept current by Renovate (minor/patch only).
+  # A new major version needs a pg_upgrade rehearsal first, so Renovate does not propose it.
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:c3c5892ccc22ed7767e3ba27dedfe6befe460d4b2a8aaa4b0371c1041b2dc701
   # 2 instances = 1 primary + 1 replica for high availability.
   # CNPG operator automatically enables soft pod anti-affinity to spread across nodes.
   # Provides automatic failover and read scaling.
