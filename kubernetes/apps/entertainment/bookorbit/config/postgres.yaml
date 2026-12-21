@@ -31,22 +31,12 @@ spec:
         - CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
         - CREATE EXTENSION IF NOT EXISTS pg_trgm;
         - CREATE EXTENSION IF NOT EXISTS unaccent;
-  backup:
-    barmanObjectStore:
-      serverName: bookorbit-postgres
-      destinationPath: "s3://cnpg-backups/bookorbit-postgres/"
-      endpointURL: "http://seaweedfs-filer.storage.svc.cluster.local:8333"
-      s3Credentials:
-        accessKeyId:
-          name: cnpg-backup-secret
-          key: ACCESS_KEY_ID
-        secretAccessKey:
-          name: cnpg-backup-secret
-          key: ACCESS_SECRET_KEY
-        region:
-          name: cnpg-backup-secret
-          key: AWS_REGION
-      wal:
-        compression: gzip
-        maxParallel: 2
-    retentionPolicy: "180d"
+  # Continuous WAL archiving to SeaweedFS S3 through the Barman Cloud plugin
+  # (see objectstore.yaml). Provides point-in-time recovery with ~5 minute RPO.
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: bookorbit-postgres-backup
+        # Unchanged from the in-tree config so the existing archive stays valid.
+        serverName: bookorbit-postgres
