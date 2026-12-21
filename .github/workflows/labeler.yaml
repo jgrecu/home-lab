@@ -3,7 +3,10 @@ name: "Labeler"
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  # pull_request_target is blocked by GitHub's default policy on public repos.
+  # The labeler only calls the labels API (no PR code is checked out), and all PRs
+  # come from branches in this repo, so pull_request with the job's write permissions works.
+  pull_request:
     branches: ["main"]
 
 jobs:
