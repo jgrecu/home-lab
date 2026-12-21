@@ -8,6 +8,9 @@ spec:
   # Weekly full backup every Monday at 4 AM (6-field cron: sec min hour day month dow)
   schedule: "0 0 4 * * 1"
   backupOwnerReference: self
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
   cluster:
     name: bookorbit-postgres
   immediate: false

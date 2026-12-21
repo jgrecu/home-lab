@@ -1,0 +1,30 @@
+---
+# Continuous WAL archiving and base backups via the Barman Cloud plugin.
+# Replaces the in-tree barmanObjectStore (removed in CloudNativePG 1.32). Settings are copied
+# unchanged from the old Cluster spec so the existing archive and backups stay usable.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: bookorbit-postgres-backup
+  annotations:
+    # Must exist before the Cluster references it.
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  # Retention lives on the ObjectStore with the plugin, not on the Cluster.
+  retentionPolicy: "180d"
+  configuration:
+    destinationPath: "s3://cnpg-backups/bookorbit-postgres/"
+    endpointURL: "http://seaweedfs-filer.storage.svc.cluster.local:8333"
+    s3Credentials:
+      accessKeyId:
+        name: cnpg-backup-secret
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: cnpg-backup-secret
+        key: ACCESS_SECRET_KEY
+      region:
+        name: cnpg-backup-secret
+        key: AWS_REGION
+    wal:
+      compression: gzip
+      maxParallel: 2
