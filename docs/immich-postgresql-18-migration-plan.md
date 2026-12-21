@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-11-21
 
-**Status:** Research and read-only preflight complete; execution not approved
+**Status:** Superseded on 2026-12-21: executed as an in-place CNPG `pg_upgrade` (PG16 to PG18, `cloudnative-vectorchord:18.6-1.1.1`) after a rehearsal on a cluster restored from backup. The blue/green plan below was not used; it remains as background and a fallback.
 
 **Scope:** `entertainment/immich-postgres`, managed by CloudNativePG (CNPG)
 
