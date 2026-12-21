@@ -16,7 +16,7 @@ spec:
       ref: repo
     - repoURL: ghcr.io/immich-app/immich-charts
       chart: immich
-      targetRevision: 0.13.4
+      targetRevision: 0.14.0
       helm:
         releaseName: immich
         # Workaround: Helm 4.3.3 (Argo CD 3.6.6) denies the remote $ref in the chart's
