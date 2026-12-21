@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - ./externalsecret-cnpg.yaml
   - ./postgres.yaml
+  - ./objectstore.yaml
   - ./scheduledbackup.yaml
   - ./externalsecret.yaml
