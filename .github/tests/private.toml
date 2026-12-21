@@ -55,9 +55,6 @@ prowlarr_api_key         = "ci-fake-api-key"
 bazarr_api_key           = "ci-fake-api-key"
 sabnzbd_api_key          = "ci-fake-api-key"
 
-grimmory_mariadb_root_password = "ci-fake-password"
-grimmory_mariadb_password      = "ci-fake-password"
-
 hae_mongo_password = "ci-fake-password"
 hae_read_token     = "sk-ci-fake"
 hae_write_token    = "sk-ci-fake"

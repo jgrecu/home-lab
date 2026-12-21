@@ -242,14 +242,6 @@ configMaps:
             conditions:
               - "[STATUS] == 204"
 
-          - name: Grimmory
-            group: Internal Services
-            url: "http://grimmory.entertainment.svc.cluster.local:6060/api/v1/healthcheck"
-            interval: 5m
-            conditions:
-              - "[STATUS] == 200"
-              - "[BODY].status == 200"
-
           - name: BookOrbit
             group: Internal Services
             url: "http://bookorbit.entertainment.svc.cluster.local:3000"
