@@ -85,13 +85,6 @@
       ],
     },
     {
-      description: 'Hold the CloudNativePG operator chart at 0.30.x (operator 1.31): 1.32 removes the in-tree Barman backup (barmanObjectStore). Remove once every cluster uses the Barman Cloud plugin.',
-      matchPackageNames: [
-        '/cloudnative-pg/charts/cloudnative-pg/',
-      ],
-      allowedVersions: '/^0\\.(?:[0-9]|[12][0-9]|30)\\./',
-    },
-    {
       description: 'Argo CD group (chart + bootstrap helmfile)',
       groupName: 'argo-cd',
       matchPackageNames: [
