@@ -12,8 +12,8 @@
     title: 'Renovate Dashboard :robot:',
   },
   schedule: [
-    'after 11pm',
-    'before 1am',
+    'after 6pm',
+    'before 6am',
   ],
   osvVulnerabilityAlerts: true,
   platformAutomerge: true,
