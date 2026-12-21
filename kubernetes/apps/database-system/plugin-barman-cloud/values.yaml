@@ -1,0 +1,9 @@
+---
+# Helm values for plugin-barman-cloud (CNPG-I backup plugin, replaces the in-tree
+# barmanObjectStore removed in CloudNativePG 1.32).
+resources:
+  requests:
+    cpu: 15m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
