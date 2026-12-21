@@ -1,0 +1,42 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: plugin-barman-cloud
+  namespace: argo-system
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: kubernetes
+  sources:
+    - repoURL: "https://github.com/jgrecu/home-lab.git"
+      targetRevision: "main"
+      ref: repo
+    - repoURL: ghcr.io/cloudnative-pg/charts
+      chart: plugin-barman-cloud
+      targetRevision: 0.9.0
+      helm:
+        releaseName: plugin-barman-cloud
+        valueFiles:
+          - $repo/kubernetes/apps/database-system/plugin-barman-cloud/values.yaml
+  destination:
+    name: in-cluster
+    # Must be the operator's namespace: the plugin is discovered by the CNPG operator there.
+    namespace: database-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m
+    syncOptions:
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
+      - PruneLast=true
+      - RespectIgnoreDifferences=true
