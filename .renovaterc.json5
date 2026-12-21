@@ -85,6 +85,16 @@
       ],
     },
     {
+      description: 'PostgreSQL images of CloudNativePG clusters: a new major version needs a pg_upgrade rehearsal, so do not propose it',
+      matchManagers: ['custom.regex'],
+      matchPackageNames: [
+        'ghcr.io/cloudnative-pg/postgresql',
+        'ghcr.io/tensorchord/cloudnative-vectorchord',
+      ],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    {
       description: 'Argo CD group (chart + bootstrap helmfile)',
       groupName: 'argo-cd',
       matchPackageNames: [
@@ -324,6 +334,17 @@
       ],
       matchStrings: [
         'oci://(?<depName>[^:]+):(?<currentValue>\\S+)',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'Process CloudNativePG Cluster imageName (the kubernetes manager only reads image keys)',
+      managerFilePatterns: [
+        '/(^|/)kubernetes/.+/postgres\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'imageName:\\s*(?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
       ],
       datasourceTemplate: 'docker',
     },
