@@ -1,6 +1,0 @@
-dependencies:
-- name: mariadb
-  repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.18.1
-digest: sha256:a258915dbefc9dcdaac9fad23309dd825b8fe9b7bb8e5e3dad691cac59235fb8
-generated: "2026-12-14T19:36:16.103527366Z"
