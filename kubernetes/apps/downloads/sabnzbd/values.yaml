@@ -3,6 +3,8 @@
 controllers:
   sabnzbd:
     pod:
+      annotations:
+        configmap.reloader.stakater.com/reload: sabnzbd-custom-init
       nodeSelector:
         media-node: "true"
     containers:

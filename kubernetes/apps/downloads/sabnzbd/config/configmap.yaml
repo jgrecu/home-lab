@@ -42,3 +42,24 @@ data:
     sed -i "s|^cleanup_list =.*|cleanup_list = nfo, sfv, srr, txt, url|" "$INI"
     sed -i "s|^history_retention_option =.*|history_retention_option = days-delete|" "$INI"
     sed -i "s|^history_retention_number =.*|history_retention_number = 14|" "$INI"
+  40-xff-trust.sh: |
+    #!/bin/sh
+    # Trust the configured Kubernetes Pod CIDR as the reverse-proxy source range.
+    # This is cluster-wide; restrict network access to SABnzbd accordingly.
+    INI="/config/sabnzbd.ini"
+
+    [ -f "$INI" ] || exit 0
+
+    set_ini_value() {
+      key="$1"
+      value="$2"
+
+      if grep -q "^${key}[[:space:]]*=" "$INI"; then
+        sed -i "s|^${key}[[:space:]]*=.*|${key} = ${value}|" "$INI"
+      else
+        sed -i "/^\\[misc\\]/a ${key} = ${value}" "$INI"
+      fi
+    }
+
+    set_ini_value verify_xff_header 1
+    set_ini_value xff_trusted_hosts 10.42.0.0/16
