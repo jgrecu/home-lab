@@ -12,7 +12,7 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "uv" = "0.14.0"
 
 # Task runner
-"just" = "1.59.0"
+"just" = "1.60.0"
 
 # Git hooks
 "lefthook" = "2.3.3"
