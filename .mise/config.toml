@@ -39,8 +39,8 @@ TALOSCONFIG = "{{config_root}}/talos/talosconfig"
 "aqua:yannh/kubeconform" = "0.8.0"
 
 # Talos tools — topf replaces talhelper (archived Aug 2026)
-"github:postfinance/topf" = "v0.6.2"
-"aqua:siderolabs/talos" = "1.14.9"
+"github:postfinance/topf" = "v0.7.0"
+"aqua:siderolabs/talos" = "1.15.0"
 
 # Infrastructure tools
 "aqua:cloudflare/cloudflared" = "2026.12.2"
